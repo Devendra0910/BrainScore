@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --color-safari-50: #f3faf1;
+  --color-safari-100: #e2f3dc;
+  --color-safari-200: #c6e7bb;
+  --color-safari-300: #9fd48c;
+  --color-safari-400: #74bb5c;
+  --color-safari-500: #529f3d;
+  --color-safari-600: #3d7f2d;
+  --color-safari-700: #306425;
+  --color-safari-800: #294f21;
+  --color-safari-900: #23421e;
+
+  --color-sun-50: #fff6ea;
+  --color-sun-100: #ffe9c7;
+  --color-sun-200: #ffd089;
+  --color-sun-300: #ffb24e;
+  --color-sun-400: #fd9a2e;
+  --color-sun-500: #f57c17;
+  --color-sun-600: #d9600f;
+  --color-sun-700: #b44a10;
+  --color-sun-800: #923c12;
+  --color-sun-900: #783312;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+}
+
+@keyframes ms-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-ms-pop {
+  animation: ms-pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ms-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-ms-float {
+  animation: ms-float 4.5s ease-in-out infinite;
+}
+
+@keyframes toy-flash-fade {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-toy-flash {
+  animation: toy-flash-fade 0.7s ease-out both;
+  pointer-events: none;
+}
