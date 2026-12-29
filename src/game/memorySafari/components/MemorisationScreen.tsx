@@ -18,7 +18,15 @@ export function MemorisationScreen({
   const progress = totalMs > 0 ? remainingMs / totalMs : 0;
   const secondsLeft = Math.ceil(remainingMs / 1000);
   const roundLabel = subtestIndex === 0 ? "Round 1" : "Round 2";
-  const cardSize = targetAnimalIds.length > 6 ? "md" : "lg";
+  const cardSize = targetAnimalIds.length > 6 ? "sm" : "md";
+  // Fluid column count (not a fixed grid-cols-5) so all animals stay
+  // visible on phone-width screens instead of being clipped by the game's
+  // overflow-hidden container — the minmax floor matches each card size's
+  // own rendered pixel width so columns never shrink the track below it.
+  const gridColsClass =
+    cardSize === "sm"
+      ? "grid-cols-[repeat(auto-fit,minmax(64px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(80px,1fr))]"
+      : "grid-cols-[repeat(auto-fit,minmax(80px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(96px,1fr))]";
 
   return (
     <div className="flex flex-col items-center justify-center h-full gap-6 px-4 py-6">
@@ -36,11 +44,7 @@ export function MemorisationScreen({
       </div>
 
       <div
-        className={`grid gap-4 sm:gap-6 justify-items-center ${
-          targetAnimalIds.length > 5
-            ? "grid-cols-5"
-            : "grid-cols-5 sm:grid-cols-5"
-        }`}
+        className={`grid gap-3 sm:gap-6 justify-items-center justify-center w-full max-w-2xl mx-auto ${gridColsClass}`}
       >
         {targetAnimalIds.map((id) => (
           <AnimalCard key={id} animalId={id} size={cardSize} />

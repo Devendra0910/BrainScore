@@ -162,6 +162,7 @@ export function ShapeGlyph({
       viewBox="0 0 100 100"
       width={px}
       height={px}
+      style={{ maxWidth: "100%", maxHeight: "100%" }}
       className={className}
       role="img"
       aria-label={`${element.color} ${element.shape}`}
