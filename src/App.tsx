@@ -281,8 +281,8 @@ function App() {
               <span className="font-display text-xs font-bold uppercase tracking-wide text-orange-600">
                 BrainScore Assessment
               </span>
-              <span className="text-xs font-semibold text-stone-400 tabular-nums">
-                Section {activeIndex + 1} of {GAME_SEQUENCE.length}
+              <span className="font-display text-sm sm:text-base font-extrabold text-white bg-orange-600 rounded-full px-3 py-1 tabular-nums shadow-sm">
+                Q{activeIndex + 1}/{GAME_SEQUENCE.length}
               </span>
             </div>
             <div className="w-full h-1.5 rounded-full bg-stone-200 overflow-hidden">
