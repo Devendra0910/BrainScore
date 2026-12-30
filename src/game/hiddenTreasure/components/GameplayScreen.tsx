@@ -1,5 +1,6 @@
 import { ChestGrid } from "./ChestGrid";
 import { PrimaryButton } from "./PrimaryButton";
+import { SpeakButton } from "./SpeakButton";
 import { assetPath } from "../../../assetPath";
 import type { SlotPoint } from "../engine/layout";
 import type { LevelPhase, LevelPlan } from "../types";
@@ -87,10 +88,11 @@ export function GameplayScreen({
         </div>
       )}
 
-      <div className="flex items-center justify-center">
+      <div className="flex items-center justify-center gap-2">
         <span className="font-display text-base sm:text-lg font-bold text-stone-800 text-center">
           {PHASE_TEXT[levelPhase]}
         </span>
+        <SpeakButton text={PHASE_TEXT[levelPhase]} />
       </div>
 
       <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3">

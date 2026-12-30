@@ -1,4 +1,5 @@
 import { PrimaryButton } from "./PrimaryButton";
+import { SpeakButton } from "./SpeakButton";
 import { assetPath } from "../../../assetPath";
 
 export function StartScreen({
@@ -30,7 +31,10 @@ export function StartScreen({
         <img src={assetPath("/hiddenTreasure/chest_closed.png")} alt="" className="w-28 h-28 sm:w-32 sm:h-32" />
       </div>
 
-      <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-stone-800">Hidden Treasure</h1>
+      <div className="flex items-center gap-2">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-stone-800">Hidden Treasure</h1>
+        <SpeakButton text="Watch the diamond, follow the chests, and remember where it's hiding." />
+      </div>
 
       <p className="font-body text-lg sm:text-xl text-stone-600 max-w-md leading-relaxed">
         Watch the diamond, follow the chests, and remember where it's hiding.

@@ -64,7 +64,6 @@ export function PatternPlanetGame({
           totalDurationSec={config.totalDurationSec}
           lastAnswer={game.lastAnswer}
           onSelect={game.selectAnswer}
-          onSkipPractice={game.skipPractice}
         />
       )}
 

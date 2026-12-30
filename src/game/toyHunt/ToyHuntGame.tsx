@@ -63,7 +63,6 @@ export function ToyHuntGame({
           liveScore={0}
           flash={game.flash}
           onSelect={game.selectObject}
-          onSkipPractice={game.skipPractice}
         />
       )}
 

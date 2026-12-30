@@ -60,7 +60,6 @@ export function EmotionDetectiveGame({
           remainingSeconds={config.totalDurationSec}
           totalDurationSec={config.totalDurationSec}
           onSelectOption={game.selectOption}
-          onSkipPractice={game.skipPractice}
         />
       )}
 

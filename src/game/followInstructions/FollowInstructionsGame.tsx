@@ -69,7 +69,6 @@ export function FollowInstructionsGame({
           replayCount={0}
           maxReplaysPerQuestion={0}
           onSelect={game.selectObject}
-          onSkipPractice={game.skipPractice}
           practiceFeedback={game.practiceFeedback}
           onContinuePractice={game.continuePractice}
         />

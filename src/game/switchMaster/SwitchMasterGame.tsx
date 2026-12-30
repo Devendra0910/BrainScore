@@ -63,7 +63,6 @@ export function SwitchMasterGame({
           totalDurationSec={config.totalDurationSec}
           colorblindMode={config.colorblindMode}
           onSelectOption={game.selectOption}
-          onSkipPractice={game.skipPractice}
           practiceFeedback={game.practiceFeedback}
           onContinuePractice={game.continuePractice}
         />

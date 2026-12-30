@@ -60,7 +60,6 @@ export function TeddyLookingGame({
           remainingSeconds={config.totalDurationSec}
           totalDurationSec={config.totalDurationSec}
           onSelectToy={game.selectToy}
-          onSkipPractice={game.skipPractice}
         />
       )}
 
