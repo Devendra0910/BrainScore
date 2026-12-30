@@ -35,13 +35,25 @@ type Question =
 
 /** The whole assessment reads as one continuous test — this is the order
  * the 8 games play in and what they're called in the "Section X of 8"
- * header and the between-section transition screen. */
+ * header and the between-section transition screen. Each `qN` id is just
+ * an internal key tied to one specific game component (wired below in the
+ * render); only the ORDER of this array determines play order and section
+ * numbering, so reordering the assessment never requires touching the
+ * per-game render blocks, onComplete handlers, or radar-axis mapping.
+ *
+ * Ordered light-to-heavy: concrete, no-penalty tasks first to build
+ * confidence (Teddy Looking, Toy Hunt, Emotion Detective), memory while
+ * attention is still fresh, the first lives-based task (Pattern Planet)
+ * only once the app's conventions are familiar, the hardest executive-
+ * function task (Switch Master) at peak mid-session capacity, then a
+ * calmer listening task before finishing on the most novel, fun mechanic
+ * (Hidden Treasure) for a strong close right before the score reveal. */
 const GAME_SEQUENCE: { id: Exclude<Question, "transition" | "done">; label: string }[] = [
-  { id: "q1", label: "Memory Safari" },
-  { id: "q2", label: "Toy Hunt" },
-  { id: "q3", label: "Pattern Planet" },
   { id: "q4", label: "Where Is Teddy Looking?" },
+  { id: "q2", label: "Toy Hunt" },
   { id: "q5", label: "Emotion Detective" },
+  { id: "q1", label: "Memory Safari" },
+  { id: "q3", label: "Pattern Planet" },
   { id: "q6", label: "Switch Master" },
   { id: "q7", label: "Follow My Instructions" },
   { id: "q8", label: "Hidden Treasure" },
@@ -57,7 +69,7 @@ function App() {
   // Demo convenience: ?q=q2 jumps straight to a given question for review.
   const initialQuestion =
     (new URLSearchParams(window.location.search).get("q") as Question) ||
-    "q1";
+    GAME_SEQUENCE[0].id;
   const [question, setQuestion] = useState<Question>(initialQuestion);
   const [runKey, setRunKey] = useState(0);
   const [q1Attempt, setQ1Attempt] = useState<MemorySafariAttemptData | null>(
@@ -224,7 +236,7 @@ function App() {
     setQ8Attempt(null);
     setTransitionMeta(null);
     setRunKey((k) => k + 1);
-    setQuestion("q1");
+    setQuestion(GAME_SEQUENCE[0].id);
   }, []);
 
   const radarAxes = useMemo(
