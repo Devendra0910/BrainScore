@@ -24,10 +24,13 @@ export type GamePhase = "start" | "practice" | "playing" | "results";
 
 export type DeviceType = "tablet" | "mobile" | "desktop" | "unknown";
 
-/** One entry of the difficulty progression table (section 5 of the spec). */
+/** One entry of the difficulty progression table (section 5 of the spec).
+ * Grids are not always square — e.g. level 2 is 2x3, not 3x3 — so rows and
+ * cols are tracked separately rather than as a single gridSize. */
 export interface LevelDefinition {
   level: number;
-  gridSize: number;
+  rows: number;
+  cols: number;
   objectsDisplayed: number;
   baseCumulativeScore: number;
 }
@@ -59,7 +62,8 @@ export interface SelectionEvent {
 
 export interface LevelAttemptData {
   levelNumber: number;
-  gridSize: number;
+  rows: number;
+  cols: number;
   targetObjectId: string;
   gridObjectIds: string[];
   targetPosition: number;

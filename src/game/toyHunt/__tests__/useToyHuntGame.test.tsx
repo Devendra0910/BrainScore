@@ -21,8 +21,8 @@ const TEST_CONFIG: ToyHuntConfig = {
   timePenaltyDivisor: 5,
   maxScore: 20,
   levels: [
-    { level: 1, gridSize: 2, objectsDisplayed: 2, baseCumulativeScore: 10 },
-    { level: 2, gridSize: 2, objectsDisplayed: 2, baseCumulativeScore: 20 },
+    { level: 1, rows: 1, cols: 2, objectsDisplayed: 2, baseCumulativeScore: 10 },
+    { level: 2, rows: 1, cols: 2, objectsDisplayed: 2, baseCumulativeScore: 20 },
   ],
 };
 

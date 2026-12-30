@@ -14,14 +14,17 @@ export function ResultsScreen({
   onPlayAgain: () => void;
   standalone: boolean;
 }) {
-  const highestGridSize =
-    attempt.levels
-      .filter((l) => l.completed)
-      .reduce((max, l) => Math.max(max, l.gridSize), 0) || 0;
+  const highestGridLevel = attempt.levels
+    .filter((l) => l.completed)
+    .reduce<{ rows: number; cols: number } | null>((max, l) => {
+      if (!max || l.rows * l.cols > max.rows * max.cols) return { rows: l.rows, cols: l.cols };
+      return max;
+    }, null);
 
   const chartData = attempt.levels.map((l) => ({
     level: l.levelNumber,
-    gridSize: l.gridSize,
+    rows: l.rows,
+    cols: l.cols,
     seconds: l.completed ? (l.totalLevelCompletionTimeMs ?? 0) / 1000 : null,
   }));
 
@@ -47,7 +50,7 @@ export function ResultsScreen({
 
       <div className="flex flex-wrap items-center justify-center gap-3">
         <StatCard label="Levels completed" value={`${attempt.levelsCompleted}/10`} accent />
-        <StatCard label="Highest grid" value={highestGridSize ? `${highestGridSize}×${highestGridSize}` : "—"} />
+        <StatCard label="Highest grid" value={highestGridLevel ? `${highestGridLevel.rows}×${highestGridLevel.cols}` : "—"} />
         <StatCard label="Incorrect picks" value={`${attempt.totalIncorrectSelections}`} />
         <StatCard label="Time used" value={`${attempt.actualElapsedTimeSec.toFixed(1)}s`} />
       </div>

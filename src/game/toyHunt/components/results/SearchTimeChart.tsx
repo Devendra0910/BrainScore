@@ -7,11 +7,12 @@ const TEXT_MUTED = "#898781";
 export function SearchTimeChart({
   data,
 }: {
-  data: { level: number; gridSize: number; seconds: number | null }[];
+  data: { level: number; rows: number; cols: number; seconds: number | null }[];
 }) {
   const completed = data.filter((d) => d.seconds !== null) as {
     level: number;
-    gridSize: number;
+    rows: number;
+    cols: number;
     seconds: number;
   }[];
   const maxSeconds = Math.max(1, ...completed.map((d) => d.seconds));
@@ -34,7 +35,7 @@ export function SearchTimeChart({
             <div className="w-20 shrink-0 text-right text-xs font-display font-bold text-stone-700">
               Level {d.level}
               <div className="text-[10px] font-normal text-stone-400">
-                {d.gridSize}×{d.gridSize}
+                {d.rows}×{d.cols}
               </div>
             </div>
             <svg

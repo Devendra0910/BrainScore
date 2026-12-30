@@ -178,7 +178,8 @@ export function useToyHuntGame({
 
     const levelData: LevelAttemptData = {
       levelNumber: def.level,
-      gridSize: def.gridSize,
+      rows: def.rows,
+      cols: def.cols,
       targetObjectId: round.targetObjectId,
       gridObjectIds: round.gridObjectIds,
       targetPosition: round.targetPosition,
@@ -300,7 +301,8 @@ export function useToyHuntGame({
         const def = config.levels[levelIndex];
         const levelData: LevelAttemptData = {
           levelNumber: def.level,
-          gridSize: def.gridSize,
+          rows: def.rows,
+          cols: def.cols,
           targetObjectId: round.targetObjectId,
           gridObjectIds: round.gridObjectIds,
           targetPosition: round.targetPosition,

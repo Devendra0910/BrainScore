@@ -32,7 +32,8 @@ export function ToyHuntGame({
   standalone = false,
 }: ToyHuntGameProps) {
   const config = useMemo(() => mergeConfig(configOverrides), [configOverrides]);
-  const maxGridSize = config.levels[config.levels.length - 1]?.gridSize ?? 11;
+  const lastLevel = config.levels[config.levels.length - 1];
+  const maxGridSize = lastLevel ? Math.max(lastLevel.rows, lastLevel.cols) : 11;
 
   const [deviceCapability] = useState(() => assessDeviceCapability(maxGridSize));
 
@@ -54,7 +55,7 @@ export function ToyHuntGame({
       {game.phase === "practice" && (
         <GameplayScreen
           mode="practice"
-          levelDef={{ level: 0, gridSize: 2, objectsDisplayed: 4, baseCumulativeScore: 0 }}
+          levelDef={{ level: 0, rows: 2, cols: 2, objectsDisplayed: 4, baseCumulativeScore: 0 }}
           totalLevels={config.totalLevels}
           gridObjectIds={game.round.gridObjectIds}
           targetObjectId={game.round.targetObjectId}

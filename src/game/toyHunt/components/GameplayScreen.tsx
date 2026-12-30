@@ -38,9 +38,8 @@ export function GameplayScreen({
   useEffect(() => {
     if (!gridRef.current || !onGridMeasured) return;
     const rect = gridRef.current.getBoundingClientRect();
-    const cellSize = rect.width / levelDef.gridSize;
-    onGridMeasured(cellSize, cellSize);
-  }, [levelDef.gridSize, onGridMeasured]);
+    onGridMeasured(rect.width / levelDef.cols, rect.height / levelDef.rows);
+  }, [levelDef.cols, levelDef.rows, onGridMeasured]);
 
   const urgent = mode === "playing" && remainingSeconds <= 10;
 
@@ -68,7 +67,7 @@ export function GameplayScreen({
               Level {levelDef.level}/{totalLevels}
             </span>
             <span>
-              Grid {levelDef.gridSize}×{levelDef.gridSize}
+              Grid {levelDef.rows}×{levelDef.cols}
             </span>
             <span
               className={`tabular-nums ${urgent ? "text-red-600" : "text-stone-700"}`}
@@ -115,22 +114,26 @@ export function GameplayScreen({
       </div>
 
       <div className="flex-1 min-h-0 flex items-center justify-center">
-        <div
-          ref={gridRef}
-          className="grid gap-1.5 sm:gap-2 w-full h-full max-w-[min(100%,calc(100vh-280px))] max-h-[min(100%,calc(100vh-280px))]"
-          style={{
-            gridTemplateColumns: `repeat(${levelDef.gridSize}, minmax(0, 1fr))`,
-          }}
-        >
-          {gridObjectIds.map((id) => (
-            <ToyCard
-              key={id}
-              toyId={id}
-              onClick={() => onSelect(id)}
-              flashKey={flash?.objectId === id ? flash.key : undefined}
-              disabled={false}
-            />
-          ))}
+        <div className="w-full h-full max-w-[min(100%,calc(100vh-280px))] max-h-[min(100%,calc(100vh-280px))] flex items-center justify-center">
+          <div
+            ref={gridRef}
+            className="grid gap-1.5 sm:gap-2 max-w-full max-h-full"
+            style={{
+              gridTemplateColumns: `repeat(${levelDef.cols}, minmax(0, 1fr))`,
+              gridTemplateRows: `repeat(${levelDef.rows}, minmax(0, 1fr))`,
+              aspectRatio: `${levelDef.cols} / ${levelDef.rows}`,
+            }}
+          >
+            {gridObjectIds.map((id) => (
+              <ToyCard
+                key={id}
+                toyId={id}
+                onClick={() => onSelect(id)}
+                flashKey={flash?.objectId === id ? flash.key : undefined}
+                disabled={false}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
