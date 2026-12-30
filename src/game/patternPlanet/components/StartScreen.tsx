@@ -62,7 +62,7 @@ export function StartScreen({
       <PlanetIllustration />
 
       <div className="flex items-center gap-3">
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white">
+        <h1 className="font-display text-lg sm:text-xl font-bold text-stone-200">
           Pattern Planet
         </h1>
         <SpeakButton text="Find the hidden pattern." />

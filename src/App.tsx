@@ -276,16 +276,14 @@ function App() {
     <div className="min-h-screen bg-stone-100 flex flex-col items-center py-6 px-3">
       <div className="w-full max-w-3xl">
         {activeIndex !== -1 && (
-          <div className="flex flex-col gap-1.5 mb-3 px-1">
-            <div className="flex items-center justify-between">
-              <span className="font-display text-xs font-bold uppercase tracking-wide text-orange-600">
-                BrainScore Assessment
-              </span>
-              <span className="font-display text-sm sm:text-base font-extrabold text-white bg-orange-600 rounded-full px-3 py-1 tabular-nums shadow-sm">
-                Q{activeIndex + 1}/{GAME_SEQUENCE.length}
-              </span>
-            </div>
-            <div className="w-full h-1.5 rounded-full bg-stone-200 overflow-hidden">
+          <div className="flex flex-col items-center gap-2 mb-4 px-1 text-center">
+            <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-orange-600">
+              BrainScore Assessment
+            </span>
+            <span className="font-display text-2xl sm:text-3xl font-extrabold text-white bg-orange-600 rounded-full px-6 py-2 tabular-nums shadow-md">
+              Q{activeIndex + 1}/{GAME_SEQUENCE.length}
+            </span>
+            <div className="w-full max-w-sm h-1.5 rounded-full bg-stone-200 overflow-hidden mt-1">
               <div
                 className="h-full rounded-full bg-orange-400 transition-[width] duration-300"
                 style={{

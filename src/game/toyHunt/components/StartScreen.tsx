@@ -23,7 +23,7 @@ export function StartScreen({
       </span>
 
       <div className="flex items-center gap-3">
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-stone-800">
+        <h1 className="font-display text-lg sm:text-xl font-bold text-stone-700">
           Toy Hunt
         </h1>
         <SpeakButton text="Find the matching toy as quickly as you can." />

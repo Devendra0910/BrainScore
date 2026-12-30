@@ -55,7 +55,7 @@ export function StartScreen({
         </div>
       </div>
 
-      <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-stone-800">Follow My Instructions</h1>
+      <h1 className="font-display text-lg sm:text-xl font-bold text-stone-700">Follow My Instructions</h1>
 
       <p className="font-body text-lg sm:text-xl text-stone-600 max-w-md leading-relaxed">
         Listen carefully and follow the instructions.

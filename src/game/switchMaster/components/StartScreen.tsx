@@ -38,7 +38,7 @@ export function StartScreen({
       </div>
 
       <div className="flex items-center gap-3">
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-stone-800">Switch Master</h1>
+        <h1 className="font-display text-lg sm:text-xl font-bold text-stone-700">Switch Master</h1>
         <SpeakButton text="Match the object. Watch the changing rule." />
       </div>
 

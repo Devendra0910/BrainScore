@@ -9,7 +9,7 @@ export function IntroductionScreen({ onStart }: { onStart: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center gap-8 h-full text-center px-6 py-10">
       <div className="flex items-center gap-3">
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-safari-800">
+        <h1 className="font-display text-lg sm:text-xl font-bold text-safari-700">
           Memory Safari
         </h1>
         <SpeakButton text="Welcome to Memory Safari! You will play two fun rounds. First look at some animals and remember them. Then find them again. Let's go on a safari adventure!" />
