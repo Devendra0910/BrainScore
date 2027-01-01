@@ -17,11 +17,14 @@ import { HiddenTreasureGame } from "./game/hiddenTreasure";
 import type { HiddenTreasureAttemptData } from "./game/hiddenTreasure";
 import { CognitiveRadarChart } from "./brainscore/CognitiveRadarChart";
 import { SectionTransition } from "./brainscore/SectionTransition";
+import { ParentQuestionnaireFlow, DomainBarChart } from "./partA";
+import type { ParentQuestionnaireAttemptData } from "./partA";
 
 const DEMO_PARTICIPANT_ID = "demo-child-001";
 const DEMO_AGE_MONTHS = 54; // ~4.5 years
 
 type Question =
+  | "partA"
   | "q1"
   | "q2"
   | "q3"
@@ -69,9 +72,11 @@ function App() {
   // Demo convenience: ?q=q2 jumps straight to a given question for review.
   const initialQuestion =
     (new URLSearchParams(window.location.search).get("q") as Question) ||
-    GAME_SEQUENCE[0].id;
+    "partA";
   const [question, setQuestion] = useState<Question>(initialQuestion);
   const [runKey, setRunKey] = useState(0);
+  const [partAAttempt, setPartAAttempt] =
+    useState<ParentQuestionnaireAttemptData | null>(null);
   const [q1Attempt, setQ1Attempt] = useState<MemorySafariAttemptData | null>(
     null,
   );
@@ -112,6 +117,25 @@ function App() {
     });
     setQuestion("transition");
   }, []);
+
+  const handlePartAComplete = useCallback(
+    (attempt: ParentQuestionnaireAttemptData) => {
+      setPartAAttempt(attempt);
+      try {
+        const key = "brainscore.parentQuestionnaire.attempts";
+        const existing = JSON.parse(localStorage.getItem(key) ?? "[]");
+        localStorage.setItem(key, JSON.stringify([...existing, attempt]));
+      } catch {
+        // Storage unavailable (e.g. private mode) — non-fatal for the demo.
+      }
+      // eslint-disable-next-line no-console
+      console.log("Parent Questionnaire attempt captured:", attempt);
+      // Unlike Part B's games, Part A's own results screen IS shown (it's a
+      // distinct deliverable — the "Behavioural & Developmental Profile" —
+      // not an internal step to skip past), so no transition here.
+    },
+    [],
+  );
 
   const handleQ1Complete = useCallback((attempt: MemorySafariAttemptData) => {
     setQ1Attempt(attempt);
@@ -226,6 +250,7 @@ function App() {
   }, [goToTransition]);
 
   const restart = useCallback(() => {
+    setPartAAttempt(null);
     setQ1Attempt(null);
     setQ2Attempt(null);
     setQ3Attempt(null);
@@ -236,7 +261,7 @@ function App() {
     setQ8Attempt(null);
     setTransitionMeta(null);
     setRunKey((k) => k + 1);
-    setQuestion(GAME_SEQUENCE[0].id);
+    setQuestion("partA");
   }, []);
 
   const radarAxes = useMemo(
@@ -275,6 +300,17 @@ function App() {
   return (
     <div className="min-h-screen bg-stone-100 flex flex-col items-center py-6 px-3">
       <div className="w-full max-w-3xl">
+        {question === "partA" && (
+          <div className="flex flex-col items-center gap-2 mb-4 px-1 text-center">
+            <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-blue-600">
+              BrainScore Assessment
+            </span>
+            <span className="font-display text-2xl sm:text-3xl font-extrabold text-white bg-blue-600 rounded-full px-6 py-2 shadow-md">
+              Part A
+            </span>
+          </div>
+        )}
+
         {activeIndex !== -1 && (
           <div className="flex flex-col items-center gap-2 mb-4 px-1 text-center">
             <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-orange-600">
@@ -292,6 +328,16 @@ function App() {
               />
             </div>
           </div>
+        )}
+
+        {question === "partA" && (
+          <ParentQuestionnaireFlow
+            key={`partA-${runKey}`}
+            participantId={DEMO_PARTICIPANT_ID}
+            onComplete={handlePartAComplete}
+            onNext={() => setQuestion(GAME_SEQUENCE[0].id)}
+            standalone={false}
+          />
         )}
 
         {question === "q1" && (
@@ -396,21 +442,48 @@ function App() {
             <h1 className="font-display text-3xl font-extrabold text-stone-800">
               Assessment complete
             </h1>
+            <p className="text-stone-500 text-sm max-w-md -mt-3">
+              Two independent profiles — what the parent observes, and what
+              the child demonstrated — kept separate on purpose.
+            </p>
 
-            {compositeBrainScore !== null && (
-              <div className="flex flex-col items-center">
-                <span className="font-display text-5xl font-extrabold text-stone-800 tabular-nums">
-                  {compositeBrainScore.toFixed(1)}
+            {partAAttempt && (
+              <div className="w-full max-w-xl flex flex-col items-center gap-3">
+                <span className="font-display text-xs font-bold uppercase tracking-widest text-blue-600">
+                  Part A · Behavioural &amp; Developmental Profile
                 </span>
-                <span className="text-stone-500 text-sm">
-                  BrainScore so far · {assessedValues.length} of{" "}
-                  {radarAxes.length} domains assessed
-                </span>
+                <div className="bg-white rounded-3xl shadow-sm border border-blue-100 px-8 py-6 w-full">
+                  <DomainBarChart
+                    data={partAAttempt.domainScores.map((d) => ({
+                      label: d.label,
+                      score: d.score,
+                      maxScore: d.maxScore,
+                    }))}
+                  />
+                </div>
               </div>
             )}
 
-            <div className="bg-white rounded-3xl shadow-sm border border-stone-100 px-8 py-6 w-full max-w-xl">
-              <CognitiveRadarChart axes={radarAxes} />
+            <div className="w-full max-w-xl flex flex-col items-center gap-3">
+              <span className="font-display text-xs font-bold uppercase tracking-widest text-orange-600">
+                Part B · Cognitive Performance Profile
+              </span>
+
+              {compositeBrainScore !== null && (
+                <div className="flex flex-col items-center">
+                  <span className="font-display text-5xl font-extrabold text-stone-800 tabular-nums">
+                    {compositeBrainScore.toFixed(1)}
+                  </span>
+                  <span className="text-stone-500 text-sm">
+                    Part B average · {assessedValues.length} of{" "}
+                    {radarAxes.length} domains assessed
+                  </span>
+                </div>
+              )}
+
+              <div className="bg-white rounded-3xl shadow-sm border border-stone-100 px-8 py-6 w-full">
+                <CognitiveRadarChart axes={radarAxes} />
+              </div>
             </div>
 
             <div className="bg-orange-50 border border-orange-200 rounded-3xl px-6 py-5 max-w-md flex flex-col items-center gap-2">
@@ -431,10 +504,11 @@ function App() {
 
             <p className="text-xs text-stone-500 max-w-md leading-relaxed">
               BrainScore is an experimental set of activities, not a
-              clinically validated diagnostic tool. These results should not
-              be interpreted as IQ, developmental age, a clinical diagnosis,
-              or a population percentile — especially with only a fraction of
-              cognitive domains assessed so far.
+              clinically validated diagnostic tool. Part A and Part B are
+              scored independently and shown separately on purpose — a
+              combined clinical score would require professional validation
+              first. Neither should be interpreted as IQ, developmental age,
+              a clinical diagnosis, or a population percentile.
             </p>
 
             <button
